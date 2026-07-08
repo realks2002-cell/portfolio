@@ -42,9 +42,10 @@ export function SiteFooter() {
           <div>
             <p className="kicker border-b border-line pb-2 text-faint">Sections</p>
             <div className="mt-3.5 flex flex-col gap-2.5 font-sans text-[14px]">
-              <Link href="/#work" className="w-fit text-ink transition-colors hover:text-accent">Work</Link>
-              <Link href="/#about" className="w-fit text-ink transition-colors hover:text-accent">About</Link>
-              <Link href="/#contact" className="w-fit text-ink transition-colors hover:text-accent">Contact</Link>
+              <Link href="/#about" className="w-fit text-ink transition-colors hover:text-accent">About · 회사소개</Link>
+              <Link href="/#services" className="w-fit text-ink transition-colors hover:text-accent">Services · 서비스</Link>
+              <Link href="/#team" className="hidden w-fit text-ink transition-colors hover:text-accent md:block">Team · 조직</Link>
+              <Link href="/#work" className="w-fit text-ink transition-colors hover:text-accent">Work · 작업</Link>
             </div>
           </div>
 

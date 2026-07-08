@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { projects, splitTitle, siteStats } from "@/lib/projects";
+import { siteStats } from "@/lib/projects";
 
 export function SiteHeader() {
   const s = siteStats();
@@ -10,7 +10,6 @@ export function SiteHeader() {
     month: "long",
     day: "numeric",
   });
-  const titles = projects.map((p) => splitTitle(p.title).main);
 
   return (
     <header className="border-b-2 border-ink bg-bg">
@@ -36,7 +35,7 @@ export function SiteHeader() {
           <span className="meta hidden w-28 text-faint md:block">EST. {s.yearFrom}</span>
           <Link
             href="/"
-            className="headline flex-1 text-center text-5xl tracking-tight text-ink md:text-6xl"
+            className="headline flex-1 text-center text-[46px] tracking-tight text-ink md:text-[58px]"
           >
             Bizstart
           </Link>
@@ -48,36 +47,14 @@ export function SiteHeader() {
 
       {/* section nav */}
       <nav className="border-y border-ink">
-        <div className="mx-auto flex h-11 max-w-6xl items-center justify-center gap-7 px-5 font-sans text-[14px] font-medium">
-          <Link href="/#work" className="transition-colors hover:text-accent">Work</Link>
+        <div className="mx-auto flex h-11 max-w-6xl items-center justify-center gap-6 px-5 font-sans text-[14px] font-medium sm:gap-7">
           <Link href="/#about" className="transition-colors hover:text-accent">About</Link>
-          <a href="https://github.com/realks2002-cell" target="_blank" rel="noopener noreferrer" className="hidden transition-colors hover:text-accent sm:block">GitHub</a>
+          <Link href="/#services" className="transition-colors hover:text-accent">Services</Link>
+          <Link href="/#team" className="hidden transition-colors hover:text-accent md:block">Team</Link>
+          <Link href="/#work" className="transition-colors hover:text-accent">Work</Link>
           <Link href="/#contact" className="transition-colors hover:text-accent">Contact</Link>
         </div>
       </nav>
-
-      {/* live ticker */}
-      <div className="overflow-hidden border-b border-line bg-surface-2">
-        <div className="mx-auto flex h-9 max-w-6xl items-center gap-3 px-5">
-          <span className="kicker flex shrink-0 items-center gap-1.5 text-accent">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
-            </span>
-            Available
-          </span>
-          <div className="relative flex-1 overflow-hidden">
-            <div className="ticker-track meta text-ink">
-              {[...titles, ...titles].map((t, i) => (
-                <span key={i} className="mx-3 inline-flex items-center gap-3">
-                  {t}
-                  <span className="text-accent">◆</span>
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
     </header>
   );
 }

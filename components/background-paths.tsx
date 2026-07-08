@@ -40,7 +40,7 @@ function FloatingPaths({ position }: { position: number }) {
 
 export function BackgroundPaths() {
   return (
-    <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-70">
+    <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-30 -scale-x-100">
       <FloatingPaths position={1} />
       <FloatingPaths position={-1} />
     </div>
